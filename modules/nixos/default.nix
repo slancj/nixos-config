@@ -6,5 +6,8 @@
     ./virtualization.nix
     ./nix-ld.nix
     ./desktop.nix
+    ./hiddify.nix
+    ./sing-box.nix
+    ./meshcentral.nix
   ];
 }

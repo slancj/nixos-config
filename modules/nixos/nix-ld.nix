@@ -60,6 +60,9 @@
       gdk-pixbuf
       libsoup_3
       libsecret
+
+      # For Hiddify AppImage (Flutter needs libepoxy.so.0)
+      libepoxy
     ];
   };
 }

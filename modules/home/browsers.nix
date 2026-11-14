@@ -14,7 +14,6 @@ let
 in
 {
   imports = [
-    # ./firefox.nix # disabled 2026-09-09 - not needed anymore, kept for reference
     ./librewolf.nix
   ];
 

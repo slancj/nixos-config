@@ -1,4 +1,8 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
+
+let
+  llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+in
 
 {
   programs.direnv = {
@@ -36,6 +40,7 @@
     gost
     nodejs_24
     bun
+    go
     rustc
     cargo
     godot_4
@@ -44,5 +49,17 @@
     android-tools
     age
     sops
+    restic
+    rclone
+    opentofu
+    ansible
+    ansible-lint
+    kubectl
+    k9s
+    kubernetes-helm
+    helmfile
+    llmAgents.opencode2
+    llmAgents.antigravity-cli
+    llmAgents.antigravity-hub
   ];
 }

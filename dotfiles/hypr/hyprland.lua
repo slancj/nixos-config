@@ -48,7 +48,7 @@ local firefox = "firefox"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar & nm-applet & blueman-applet & hyprsunset --temperature 2000 &")
-    hl.exec_cmd("sleep 0.5 && awww img /persist/etc/nixos/wallpapers/wallpaper.jpg --transition-type none")
+    hl.exec_cmd("sleep 0.5 && awww img /persist/etc/nixos/wallpapers/wallpaper.png --transition-type fade --transition-duration 0.8")
     hl.exec_cmd("wl-clip-persist --clipboard both")
     hl.exec_cmd("sleep 5 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 0")
     hl.exec_cmd("fcitx5 -d -r")

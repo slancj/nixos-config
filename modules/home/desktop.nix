@@ -233,12 +233,12 @@ in
 
       background = [
         {
-          path = "/persist/etc/nixos/wallpapers/wallpaper.jpg";
-          blur_passes = 10;
-          blur_size = 12;
-          brightness = 0.25;
-          contrast = 0.8;
-          vibrancy = 0;
+          path = "/persist/etc/nixos/wallpapers/wallpaper.png";
+          blur_passes = 3;
+          blur_size = 8;
+          brightness = 0.7;
+          contrast = 0.9;
+          vibrancy = 0.2;
         }
       ];
 

@@ -28,6 +28,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    # Auto-updated packages for AI coding agents (opencode2, antigravity-cli, ...)
+    # No nixpkgs follows per upstream recommendation: matches their CI builds
+    # and lets the pinned combination hit their binary cache.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   # --- ADDED home-manager TO OUTPUTS ---
