@@ -158,10 +158,23 @@ in
     hyprsunset jq nerd-fonts.symbols-only
     nerd-fonts.jetbrains-mono wl-clipboard wl-clip-persist
     bat ripgrep ffmpeg tesseract aria2
-    trash-cli mission-center chisel obsidian easyeffects opencode
-    calibre qview anki vlc localsend rpi-imager
-    libsecret seahorse dolphin-emu
+    trash-cli mission-center chisel obsidian easyeffects
+    qview anki-bin vlc rpi-imager qbittorrent
+    libsecret seahorse dolphin-emu remmina
     libreoffice-qt hunspell hunspellDicts.en_US
+
+    # FIXME: Remove once nixpkgs PR #585411 hits unstable
+    # Fixes missing libz.so.1 runtime crash in localsend
+    (symlinkJoin {
+      name = "localsend";
+      paths = [ localsend ];
+      nativeBuildInputs = [ makeBinaryWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/localsend_app \
+          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ zlib ]}
+        ln -sf localsend_app $out/bin/localsend
+      '';
+    })
   ];
 
   xdg.mimeApps = {
@@ -178,11 +191,12 @@ in
       (associate "writer.desktop" writerMimes) //
       (associate "calc.desktop" calcMimes) //
       (associate "impress.desktop" impressMimes) //
-      (associate "draw.desktop" drawMimes);
+      (associate "draw.desktop" drawMimes) //
+      {
+        "application/x-bittorrent" = [ "org.qbittorrent.qBittorrent.desktop" ];
+        "x-scheme-handler/magnet" = [ "org.qbittorrent.qBittorrent.desktop" ];
+      };
     associations.removed = lib.zipAttrsWith (_: vs: lib.unique (lib.concatLists vs)) [
-      (associate "calibre-gui.desktop" (writerMimes ++ pdfMimes ++ [ "text/plain" "text/html" "text/rtf" ]))
-      (associate "calibre-ebook-edit.desktop" writerMimes)
-      (associate "calibre-ebook-viewer.desktop" pdfMimes)
       (associate "org.prismlauncher.PrismLauncher.desktop" archiveMimes)
       (associate "app.zen_browser.zen.desktop" (webMimes ++ pdfMimes))
     ];
@@ -231,21 +245,21 @@ in
       label = [
         {
           monitor = "";
-          text = "cmd[update:1000] echo \"$(date +'%H:%M')\"";
+          text = "$TIME";
           color = "rgba(205, 214, 244, 1.0)";
           font_size = 110;
           font_family = "JetBrainsMono Nerd Font";
-          position = "0, -60";
+          position = "0, 100";
           halign = "center";
           valign = "center";
         }
         {
           monitor = "";
-          text = "cmd[update:1000] echo \"$(date +'%A, %d %B %Y')\"";
+          text = "cmd[update:60000] date +'%A, %d %B %Y'";
           color = "rgba(148, 226, 213, 1.0)";
           font_size = 22;
           font_family = "JetBrainsMono Nerd Font";
-          position = "0, 30";
+          position = "0, 20";
           halign = "center";
           valign = "center";
         }
@@ -255,7 +269,7 @@ in
         {
           monitor = "";
           size = "300, 60";
-          position = "0, 160";
+          position = "0, -80";
           halign = "center";
           valign = "center";
           dots_center = true;
@@ -317,5 +331,4 @@ in
 
   xdg.configFile."waybar".source = config.lib.file.mkOutOfStoreSymlink "/persist/etc/nixos/dotfiles/waybar/velvet";
   xdg.configFile."hypr/hyprland.lua".source = config.lib.file.mkOutOfStoreSymlink "/persist/etc/nixos/dotfiles/hypr/hyprland.lua";
-  xdg.configFile."Kvantum/kvantum.kvconfig".enable = false;
 }

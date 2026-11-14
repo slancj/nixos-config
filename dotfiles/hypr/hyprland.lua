@@ -47,11 +47,8 @@ local firefox = "firefox"
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("systemctl --user start awww && sleep 1 && awww img /persist/etc/nixos/wallpapers/wallpaper.jpg --transition-type none")
-    hl.exec_cmd("waybar & nm-applet & hyprsunset --temperature 2000")
-    hl.exec_cmd("systemctl --user start hyprpolkitagent && blueman-applet")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("waybar & nm-applet & blueman-applet & hyprsunset --temperature 2000 &")
+    hl.exec_cmd("sleep 0.5 && awww img /persist/etc/nixos/wallpapers/wallpaper.jpg --transition-type none")
     hl.exec_cmd("wl-clip-persist --clipboard both")
     hl.exec_cmd("sleep 5 && wpctl set-volume @DEFAULT_AUDIO_SINK@ 0")
     hl.exec_cmd("fcitx5 -d -r")
@@ -160,9 +157,10 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("firefox -P persistent"))
 
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+hl.bind(mainMod .. " + Backslash", hl.dsp.layout("togglesplit"))
 
 hl.bind("Print", hl.dsp.exec_cmd('mkdir -p ~/Pictures && grim -g "$(slurp)" - | satty --filename - --fullscreen --output-filename ~/Pictures/$(date +%s).png --copy-command wl-copy --auto-copy --save-after-copy'))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd('mkdir -p ~/Pictures && grim - | satty --filename - --fullscreen --output-filename ~/Pictures/$(date +%s).png --copy-command wl-copy --auto-copy --save-after-copy'))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd('mkdir -p ~/Pictures && grim -g "$(slurp)" - | satty --filename - --fullscreen --output-filename ~/Pictures/$(date +%s).png --copy-command wl-copy --early-exit --actions-on-enter save-to-clipboard,save-to-file,exit'))
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
 
@@ -178,10 +176,11 @@ hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
 
--- Workspaces
-for i = 1, 9 do
-    hl.bind(mainMod .. " + " .. i,             hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. i,     hl.dsp.window.move({ workspace = i }))
+-- Workspaces (1 - 10, with 10 mapped to 0)
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Workspaces 11 - 20 (SUPER + ALT + 1..0)
@@ -218,4 +217,20 @@ hl.window_rule({
 hl.window_rule({
     match = { class = "fcitx" },
     pseudo = true,
+})
+
+-- VMware Workstation's GTK UI aborts with an X11 BadWindow error when its
+-- window is tiled/resized under XWayland while a guest is changing resolution.
+-- Float it first, then give it a fixed size so Hyprland never resizes it.
+hl.window_rule({
+    name = "vmware-float",
+    match = { class = "^Vmware$" },
+    float = true,
+})
+
+hl.window_rule({
+    name = "vmware-fixed-size",
+    match = { class = "^Vmware$" },
+    size = "1600 950",
+    center = true,
 })
