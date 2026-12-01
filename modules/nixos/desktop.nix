@@ -22,6 +22,17 @@
     withUWSM = true;
   };
 
+  # Remap Right Alt to Backspace (evdev-level so key repeat and Ctrl+Backspace work)
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main = {
+        rightalt = "backspace";
+      };
+    };
+  };
+
   xdg.portal = {
     enable = true;
     extraPortals = [

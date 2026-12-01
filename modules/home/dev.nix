@@ -51,6 +51,8 @@ in
     sops
     restic
     rclone
+    sqlite
+    imagemagick
     opentofu
     ansible
     ansible-lint

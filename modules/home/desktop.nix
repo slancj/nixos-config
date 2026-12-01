@@ -154,7 +154,7 @@ in
   home.packages = with pkgs; [
     htop grim slurp libnotify hyprpolkitagent satty
     waybar bluez brightnessctl networkmanagerapplet micro
-    ncdu proton-vpn gnome-clocks pavucontrol
+    ncdu proton-vpn gnome-clocks pavucontrol zathura
     hyprsunset jq nerd-fonts.symbols-only
     nerd-fonts.jetbrains-mono wl-clipboard wl-clip-persist
     bat ripgrep ffmpeg tesseract aria2
