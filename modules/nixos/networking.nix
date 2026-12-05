@@ -63,7 +63,41 @@ in
 
   services.zapret = {
     enable = true;
+    configureFirewall = false; # Managed below to exclude LAN / Tailscale
     params = zapretSchoolParams; # default / base config = school
+  };
+
+  networking.firewall = {
+    extraCommands = ''
+      ip46tables -t mangle -D POSTROUTING -j ZAPRET 2>/dev/null || true
+      ip46tables -t mangle -F ZAPRET 2>/dev/null || true
+      ip46tables -t mangle -X ZAPRET 2>/dev/null || true
+
+      ip46tables -t mangle -N ZAPRET
+      ip46tables -t mangle -A ZAPRET -o tailscale0 -j RETURN
+      ip46tables -t mangle -A ZAPRET -o lo -j RETURN
+
+      for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16; do
+        iptables -t mangle -A ZAPRET -d "$net" -j RETURN
+      done
+      for net in ::1/128 fc00::/7 fe80::/10; do
+        ip6tables -t mangle -A ZAPRET -d "$net" -j RETURN
+      done
+
+      for port in 443 80; do
+        ip46tables -t mangle -A ZAPRET -p tcp --dport "$port" \
+          -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 \
+          -m mark ! --mark 0x40000000/0x40000000 \
+          -j NFQUEUE --queue-num 200 --queue-bypass
+      done
+
+      ip46tables -t mangle -I POSTROUTING -j ZAPRET
+    '';
+    extraStopCommands = ''
+      ip46tables -t mangle -D POSTROUTING -j ZAPRET 2>/dev/null || true
+      ip46tables -t mangle -F ZAPRET 2>/dev/null || true
+      ip46tables -t mangle -X ZAPRET 2>/dev/null || true
+    '';
   };
 
   # Build the home profile once, then switch without rebuilding or editing:

@@ -15,7 +15,6 @@
       };
     };
   };
-  services.xserver.enable = true;
 
   programs.hyprland = {
     enable = true;
@@ -49,7 +48,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # Bluetooth

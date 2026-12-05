@@ -48,6 +48,9 @@
       tls = "tmux ls";
       tn = "tmux new -s";
       tk = "tmux kill-server";
+      ls = "eza";
+      ll = "eza -la";
+      cat = "bat";
     };
   };
 
@@ -122,10 +125,6 @@
       # Advertise a ubiquitous TERM so ssh just works everywhere.
       term = "xterm-256color";
     };
-  };
-
-  programs.zellij = {
-    enable = true;
   };
 
   programs.zoxide = {

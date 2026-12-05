@@ -104,6 +104,28 @@ let
     "application/vnd.oasis.opendocument.graphics"
     "application/vnd.oasis.opendocument.graphics-template"
   ];
+
+  # localsend 1.18.0 in the pinned nixpkgs has a broken wrapper: the Dart
+  # fixup hook embeds literal quotes around the zlib path in LD_LIBRARY_PATH
+  # and uses an unexpanded $out for the app lib dir, so startup fails with
+  # "libz.so.1: cannot open shared object file". Re-wrap the already-built
+  # binary instead of rebuilding the Flutter app from source.
+  # FIXME: drop this shim once the upstream wrapper no longer embeds quotes.
+  localsendFixed = pkgs.symlinkJoin {
+    name = "localsend-${pkgs.localsend.version}";
+    paths = [ pkgs.localsend ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm "$out/bin/localsend_app"
+      makeWrapper "$out/bin/.localsend_app-wrapped" "$out/bin/localsend_app" \
+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ pkgs.zlib ]}" \
+        --prefix LD_LIBRARY_PATH : "$out/app/localsend/lib"
+    '';
+    meta = pkgs.localsend.meta;
+    passthru = {
+      inherit (pkgs.localsend) version;
+    };
+  };
 in
 {
   fonts.fontconfig.enable = true;
@@ -157,24 +179,12 @@ in
     ncdu proton-vpn gnome-clocks pavucontrol zathura
     hyprsunset jq nerd-fonts.symbols-only
     nerd-fonts.jetbrains-mono wl-clipboard wl-clip-persist
-    bat ripgrep ffmpeg tesseract aria2
+    bat ffmpeg tesseract aria2
     trash-cli mission-center chisel obsidian easyeffects
     qview anki-bin vlc rpi-imager qbittorrent
     libsecret seahorse dolphin-emu remmina
     libreoffice-qt hunspell hunspellDicts.en_US
-
-    # FIXME: Remove once nixpkgs PR #585411 hits unstable
-    # Fixes missing libz.so.1 runtime crash in localsend
-    (symlinkJoin {
-      name = "localsend";
-      paths = [ localsend ];
-      nativeBuildInputs = [ makeBinaryWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/localsend_app \
-          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ zlib ]}
-        ln -sf localsend_app $out/bin/localsend
-      '';
-    })
+    localsendFixed
   ];
 
   xdg.mimeApps = {
@@ -183,7 +193,7 @@ in
       (associate "com.interversehq.qView.desktop" imageMimes) //
       (associate "code.desktop" textMimes) //
       (associate "zen-beta.desktop" webMimes) //
-      (associate "zen-beta.desktop" pdfMimes) //
+      (associate "org.pwmt.zathura.desktop" pdfMimes) //
       (associate "org.gnome.FileRoller.desktop" archiveMimes) //
       (associate "mpv.desktop" videoMimes) //
       (associate "mpv.desktop" audioMimes) //

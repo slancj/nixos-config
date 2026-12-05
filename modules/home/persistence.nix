@@ -42,6 +42,7 @@
       ".kube"
       ".config/k9s"
       ".config/helm"
+      ".android"
     ];
     files = [
       ".local/bin/aph"
