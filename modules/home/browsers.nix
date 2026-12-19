@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
   sharedSettings = {
@@ -15,6 +15,12 @@ in
 {
   imports = [
     ./librewolf.nix
+  ];
+
+  programs.firefox.enable = false;
+
+  home.packages = [
+    inputs.pith.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.zen-browser = {

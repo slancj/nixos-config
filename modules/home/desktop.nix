@@ -133,7 +133,6 @@ in
   home.pointerCursor = {
     enable = true;
     gtk.enable = true;
-    x11.enable = true;
     hyprcursor.enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
@@ -179,7 +178,7 @@ in
     ncdu proton-vpn gnome-clocks pavucontrol zathura
     hyprsunset jq nerd-fonts.symbols-only
     nerd-fonts.jetbrains-mono wl-clipboard wl-clip-persist
-    bat ffmpeg tesseract aria2
+    bat ffmpeg tesseract aria2 poppler-utils
     trash-cli mission-center chisel obsidian easyeffects
     qview anki-bin vlc rpi-imager qbittorrent
     libsecret seahorse dolphin-emu remmina

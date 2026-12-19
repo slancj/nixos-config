@@ -40,7 +40,25 @@ in
       ];
     };
     nameservers = [ "127.0.0.1" ];
-    networkmanager.dns = "none";
+    networkmanager = {
+      dns = "none";
+      # Global default for all Wi-Fi profiles (incl. newly created ones):
+      # fresh random MAC on each connect. GreenTiger overrides this
+      # per-profile to "preserve" in its NM connection (nmcli con mod).
+      wifi.macAddress = "random";
+      # Don't broadcast the system hostname (or accept one from the
+      # network) by default. 0 = false/no for these ternary/enum
+      # globals in [connection]. GreenTiger overrides dhcp-send-hostname
+      # per-profile to send it to the trusted home router only.
+      connectionConfig = {
+        "ipv4.dhcp-send-hostname" = 0;
+        "ipv6.dhcp-send-hostname" = 0;
+        "hostname.from-dhcp" = 0;
+        "hostname.from-dns-lookup" = 0;
+        "connection.mdns" = 0;
+        "connection.llmnr" = 0;
+      };
+    };
     firewall.checkReversePath = "loose";
     firewall.allowedTCPPorts = [ 53317 ];
     firewall.allowedUDPPorts = [ 53317 ];

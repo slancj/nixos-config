@@ -13,6 +13,7 @@
       ".config/zen"
       ".local/share/Trash"
       ".librewolf/custom"
+      ".local/share/pith"
       ".local/share/Steam"
       ".config/aph"
       ".config/Antigravity"
@@ -25,6 +26,8 @@
       # opencode2 data: service config + session DB/logs/shell state.
       ".config/opencode"
       ".local/share/opencode"
+      # pi coding agent data: config, models, extensions, skills, sessions.
+      ".pi"
       ".config/gh"
       ".config/rclone"
       ".config/treaulab"

@@ -23,6 +23,14 @@
     KeepFree = "1G";
   };
 
+  # Prevent boot-time Home Manager activation (dconf via temp dbus-run-session)
+  # from spawning gvfsd-fuse without XDG_RUNTIME_DIR, which mounts ~/.gvfs and
+  # segfaults on exit leaving "Transport endpoint is not connected".
+  systemd.services."home-manager-trueking".environment = {
+    GVFS_DISABLE_FUSE = "1";
+    GIO_USE_VFS = "local";
+  };
+
   programs.fuse.userAllowOther = true;
   services.tlp.enable = true;
 
@@ -55,7 +63,6 @@
   };
 
   programs = {
-    mosh.enable = true;
     git.enable = true;
     kdeconnect.enable = true;
     zsh.enable = true;
@@ -121,10 +128,12 @@
     settings = {
       experimental-features = [ "nix-command" "flakes" ];
       substituters = [
+        "https://cache.numtide.com"
         "https://nix-community.cachix.org"
         "https://hyprland.cachix.org"
       ];
       trusted-public-keys = [
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       ];

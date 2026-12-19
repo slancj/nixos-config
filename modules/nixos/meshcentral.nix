@@ -45,6 +45,4 @@
     Group = "meshcentral";
     StateDirectoryMode = "0700";
   };
-
-  networking.firewall.allowedTCPPorts = [ 4430 ];
 }

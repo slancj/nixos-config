@@ -32,7 +32,15 @@
     # Auto-updated packages for AI coding agents (opencode2, antigravity-cli, ...)
     # No nixpkgs follows per upstream recommendation: matches their CI builds
     # and lets the pinned combination hit their binary cache.
+    # NOTE: a dependency flake's nixConfig extra-substituters is ignored, so
+    # cache.numtide.com must stay in nix.settings.substituters in
+    # configuration.nix or e.g. formatelf/pi build from source (crates.io FOD).
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    pith = {
+      url = "path:/home/trueking/Safe/Proj/pith";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # --- ADDED home-manager TO OUTPUTS ---

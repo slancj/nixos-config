@@ -31,6 +31,7 @@ in
     github-cli
     neovim
     fd
+    yq-go
     lazygit
     just
     tree-sitter
@@ -65,6 +66,7 @@ in
     llmAgents.opencode2
     llmAgents.antigravity-cli
     llmAgents.antigravity-hub
+    llmAgents.pi
     (pkgs.writeShellScriptBin "agy-switch" ''
       set -euo pipefail
       SECRET="${pkgs.libsecret}/bin/secret-tool"

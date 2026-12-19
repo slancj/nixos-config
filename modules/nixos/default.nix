@@ -9,5 +9,6 @@
     ./hiddify.nix
     ./sing-box.nix
     ./meshcentral.nix
+    ./backup.nix
   ];
 }

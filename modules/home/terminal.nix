@@ -50,7 +50,6 @@
       tk = "tmux kill-server";
       ls = "eza";
       ll = "eza -la";
-      cat = "bat";
     };
   };
 
