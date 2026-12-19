@@ -31,6 +31,7 @@ in
     github-cli
     neovim
     fd
+    ast-grep
     yq-go
     lazygit
     just
